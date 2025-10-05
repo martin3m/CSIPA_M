@@ -1,0 +1,94 @@
+:root { --blue:#2563eb; --mut:#f0f2f6; }
+*{ box-sizing:border-box }
+html,body{ height:100%; margin:0; font-family:Arial,Helvetica,sans-serif; color:#111 }
+.header{ display:flex; align-items:center; gap:20px; background:var(--blue); color:#fff; padding:.6rem 1rem }
+.header .logo{ height:60px }
+.mov { height:80px;}
+.app{ display:flex; height:calc(100% - 70px) }
+
+.sidebar{ width:280px; background:#fbfdff; border-right:1px solid #e5e7eb; padding:12px; overflow-y:auto }
+.sidebar label{ display:block; margin:.6rem 0 .25rem; font-size:.9rem; color:#374151 }
+.sidebar input,.sidebar select{ width:100%; padding:.45rem .55rem; border:1px solid #e5e7eb; border-radius:8px }
+.sidebar .btns{ display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.75rem }
+.sidebar button{ padding:.5rem .7rem; border:1px solid #e5e7eb; border-radius:10px; background:#fff; cursor:pointer }
+.sidebar button:hover{ background:#f3f6fb }
+.sidebar button.ghost{ background:#f8fafc }
+
+.main{ flex:1; display:flex; flex-direction:column; min-width:0 }
+.tabs{ display:flex; gap:.5rem; padding:.5rem; background:var(--mut); border-bottom:1px solid #e5e7ef }
+.tab{ background:#fff; border:1px solid #e1e4ee; padding:.45rem .75rem; border-radius:10px; cursor:pointer }
+.tab.active{ background:linear-gradient(90deg,#2563eb,#3b82f6); color:#fff; font-weight:bold; box-shadow:0 2px 6px rgba(0,0,0,.25) }
+
+.view{ display:none; flex:1; min-height:0; position:relative }
+.view.active{ display:block }
+#map,#mapHeat{ height:100% }
+
+.diag{ position:absolute; top:10px; right:10px; background:#ffffffee; border:1px solid #e5e7eb; border-radius:10px; padding:8px 10px; font-size:.85rem; z-index:650; max-width:42ch }
+
+.kpi{ display:flex; gap:12px; flex-wrap:wrap; margin:10px; padding:10px }
+.kpi .card{ background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:14px; text-align:center; box-shadow:0 3px 8px rgba(0,0,0,.1); min-width:160px }
+.kpi .card b{ display:block; font-size:.9rem; color:#555 }
+.kpi .card div{ font-size:1.3rem; font-weight:bold; color:#111 }
+
+.grid{ display:flex; flex-wrap:wrap; gap:16px; padding:10px }
+.grid canvas{ width:420px!important; height:320px!important; background:#fff; border:1px solid #eaeaea; border-radius:12px; padding:8px }
+
+.alc-content{ padding:12px }
+.alc-content canvas{ width:100%!important; height:350px!important; margin-bottom:20px }
+
+#splash{ position:fixed; inset:0; background:linear-gradient(135deg,#2563eb,#3b82f6); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:1.5rem; z-index:2000; animation:fadeOut 2s ease forwards; animation-delay:2.5s }
+#splash h2{ font-size:2rem; margin-bottom:10px }
+#splash p{ font-size:1.2rem; opacity:.9 }
+@keyframes fadeOut{ to{ opacity:0; visibility:hidden } }
+
+.legend{ position:absolute; bottom:50px; right:12px; left:auto; background:#ffffffee; border:1px solid #e5e7eb; border-radius:10px; padding:8px 10px; font-size:.85rem; z-index:650 }
+.legend .item{ display:flex; align-items:center; gap:8px; margin:4px 0; font-size:.85rem }
+.legend .dot{ width:12px; height:12px; border-radius:50%; border:1px solid #555 }
+
+/* ===== Impacto ambiental (sidebar) ===== */
+.env-box{ background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:10px; margin-top:10px }
+.env-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px }
+.env-box input{ width:100%; padding:.45rem .55rem; border:1px solid #e5e7eb; border-radius:8px }
+.env-check{ display:flex; align-items:center; gap:8px; margin-top:6px }
+.env-note{ display:block; color:#6b7280; margin-top:6px }
+
+/* tamaños extra específicos */
+#barEmissions{ width:420px!important; height:320px!important }
+#alcBarCO2{ width:100%!important; height:350px!important; margin-bottom:20px }
+
+/* Canvas con fondo blanco y borde visible (refuerzo) */
+.grid canvas,
+.alc-content canvas {
+  background:#fff !important;
+  border:1px solid #d1d5db;
+}
+.grid canvas { height:320px!important; }
+.alc-content canvas { height:380px!important; }
+
+/* ===== Tabla de Alcaldías ===== */
+.alc-table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  background:#fff;
+  border:1px solid #d1d5db;
+  border-radius:12px;
+  overflow:hidden;
+  font-size:14px;
+}
+.alc-table thead th{
+  background:#f8fafc;
+  color:#111827;
+  text-align:left;
+  padding:10px 12px;
+  border-bottom:1px solid #e5e7eb;
+  font-weight:600;
+}
+.alc-table tbody td{
+  padding:10px 12px;
+  border-bottom:1px solid #f1f5f9;
+  color:#111827;
+}
+.alc-table tbody tr:hover{
+  background:#f9fafb;
+}

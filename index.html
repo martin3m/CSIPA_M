@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>CSIPA Dashboard v3.0</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-basemaps/L.Control.Basemaps.css"/>
+  <script src="https://unpkg.com/leaflet-basemaps/L.Control.Basemaps.js"></script>
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div id="splash">
+    <h2>🚀 IMID / Martin</h2>
+    <p>Dashboard de Movilidad CSIPA</p>
+    <img src="images/mov.png" alt="mov" class="mov">
+  </div>
+
+  <header class="header">
+    <img src="images/logo.png" alt="Logo CSIPA" class="logo">
+    <h1>Dashboard de Movilidad CSIPA — 3.0</h1>
+  </header>
+
+  <div class="app">
+    <aside class="sidebar">
+      <h3>Filtros</h3>
+
+      <label>Modo de transporte</label>
+      <select id="fltModo" multiple size="7"></select>
+
+      <label>Alcaldía (contiene)</label>
+      <input id="fltAlc" placeholder="Ej. Benito Juárez" />
+
+      <label>Costo máx (MXN)</label>
+      <input id="fltCosto" type="number" />
+
+      <div class="btns">
+        <button id="aplicar">Aplicar</button>
+        <button id="limpiar" class="ghost">Limpiar</button>
+      </div>
+
+      <label for="fltStatus">Estatus (Activo / Inactivo)</label>
+      <select id="fltStatus" multiple size="3"></select>
+
+      <!-- 🔋 Impacto ambiental (configurable por usuario) -->
+      <div class="env-box">
+        <label>Parámetros ambientales</label>
+
+        <!-- Factores de CO2 por modo (g CO₂ / km) -->
+      <div class="env-box">
+        <label>Factores de CO₂ (g/km)</label>
+          <div class="env-grid">
+        <div>
+              <small>Auto</small>
+              <input id="ef_auto" type="number" value="192" />
+            </div>
+            <div>
+              <small>Taxi / Ride-hailing</small>
+              <input id="ef_taxi" type="number" value="170" />
+            </div>
+          </div>
+          <div class="env-grid" style="margin-top:8px">
+            <div>
+              <small>Moto</small>
+              <input id="ef_moto" type="number" value="103" />
+            </div>
+            <div>
+              <small>Bus / Camión / RTP</small>
+              <input id="ef_bus" type="number" value="82" />
+            </div>
+          </div>
+          <div class="env-grid" style="margin-top:8px">
+            <div>
+              <small>Metro / Tren</small>
+              <input id="ef_metro" type="number" value="25" />
+            </div>
+            <div>
+              <small>Bici / Caminar</small>
+              <input id="ef_bici" type="number" value="0" />
+            </div>
+          </div>
+          <small class="env-note">Edita para recalcular emisiones en tiempo real.</small>
+        </div>
+      
+        <div class="env-grid">
+          <div>
+            <small>Distancia (km)</small>
+            <input id="envDist" type="number" value="8" step="0.5" />
+          </div>
+          <div>
+            <small>Viajes por semana</small>
+            <input id="envTrips" type="number" value="10" />
+          </div>
+        </div>
+        <div class="env-check">
+          <input type="checkbox" id="envRound" checked />
+          <label for="envRound">Viaje redondo</label>
+        </div>
+        <small class="env-note">Ajusta para recalcular emisiones (g CO₂/km por modo).</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <nav class="tabs">
+        <button class="tab active" data-target="mapView">🗺️ Mapa</button>
+        <button class="tab" data-target="heatView">🔥 Calor</button>
+        <button class="tab" data-target="chartsView">📊 Análisis</button>
+        <button class="tab" data-target="alcView">🏙️ Alcaldías</button>
+      </nav>
+
+      <section id="mapView" class="view active">
+        <div id="map"></div>
+        <div id="diag" class="diag">Cargando datos…</div>
+        <div id="legendStatus" class="legend"></div>
+      </section>
+
+      <section id="heatView" class="view">
+        <div id="mapHeat"></div>
+      </section>
+
+      <section id="chartsView" class="view">
+        <div class="kpi" id="kpiGlobal"></div>
+
+        <div style="margin:10px;">
+          <button id="btnExport" class="ghost">⬇️ Exportar CSV</button>
+        </div>
+
+        <div class="grid">
+          <canvas id="pie"></canvas>
+          <canvas id="bars"></canvas>
+          <canvas id="radar"></canvas>
+          <canvas id="scatter"></canvas>
+          <!-- 🌱 Emisiones por registro -->
+          <canvas id="barEmissions"></canvas>
+        </div>
+      </section>
+
+      <section id="alcView" class="view">
+        <div class="alc-content">
+          <h3>Análisis por Alcaldía</h3>
+          <div id="alcTable"></div>
+          <canvas id="alcBarRegistros"></canvas>
+          <canvas id="alcBarCosto"></canvas>
+          <canvas id="alcBarTiempo"></canvas>
+          <canvas id="alcBarEmisiones"></canvas>
+          <!-- 🌱 CO2 promedio por alcaldía -->
+          <canvas id="alcBarCO2"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
